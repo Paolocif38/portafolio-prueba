@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería Privada — Paolo Cifuentes Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías Editoriales 2026 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --surface: #EBE6DC;
+      --fg: #161614;
+      --muted: #6E6A61;
+      --border: rgba(22, 22, 20, 0.14);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif { font-family: 'Instrument Serif', serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Grano sutil 35mm */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Animación de entrada */
+    .fade-in { animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cuadrícula tipo Masonry editorial */
+    .masonry-grid {
+      columns: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) { .masonry-grid { columns: 2; } }
+    @media (min-width: 1024px) { .masonry-grid { columns: 3; } }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-[#161614] selection:text-[#F5F2EB]">
+
+  <div class="film-grain"></div>
+
+  <!-- NAVEGACIÓN SUPERIOR -->
+  <header class="w-full px-6 md:px-12 py-6 flex items-center justify-between border-b border-[#161614]/10">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <span class="serif text-2xl tracking-tight leading-none">PC</span>
+      <span class="hidden sm:inline mono text-[10px] tracking-[0.3em] uppercase text-[#6E6A61] group-hover:text-[#161614] transition">Paolo Cifuentes Studio</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <button id="btn-logout" onclick="resetGate()" class="hidden mono text-[10px] tracking-[0.22em] uppercase text-[#6E6A61] hover:text-[#161614] transition">
+        Cambiar código
+      </button>
+      <a href="index.html" class="mono text-[10px] tracking-[0.25em] uppercase border border-[#161614]/25 px-4 py-2 hover:bg-[#161614] hover:text-[#F5F2EB] transition">
+        ← Portafolio
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PANTALLA 1: ACCESO POR PIN (PORTAL DE CLIENTES)
+  ========================================================== -->
+  <main id="pin-gate" class="flex-1 flex items-center justify-center px-6 py-20">
+    <div class="w-full max-w-md text-center fade-in">
+      <p class="mono text-[10px] tracking-[0.35em] uppercase text-[#6E6A61] mb-4">Área Privada de Clientes</p>
+      <h1 class="serif text-5xl md:text-6xl leading-[0.95] mb-4">
+        Accede a tu <span class="italic">galería</span>
+      </h1>
+      <p class="text-sm font-light text-[#6E6A61] mb-10 leading-relaxed">
+        Ingresa el código privado que recibiste para visualizar y descargar tus fotografías en alta resolución.
+      </p>
+
+      <form id="pin-form" class="space-y-6">
+        <div>
+          <input
+            type="text"
+            id="pin-input"
+            autocomplete="off"
+            required
+            placeholder="EJ. 2026"
+            class="w-full bg-transparent border-b border-[#161614]/30 py-3.5 text-center mono text-lg tracking-[0.35em] uppercase focus:outline-none focus:border-[#161614] transition placeholder:text-[#6E6A61]/40"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="pin-submit"
+          class="w-full bg-[#161614] text-[#F5F2EB] py-4 mono text-[10px] tracking-[0.3em] uppercase hover:opacity-88 transition"
+        >
+          Entrar a la galería
+        </button>
+
+        <p id="pin-error" class="mono text-[11px] tracking-[0.12em] text-red-700 hidden"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PANTALLA 2: CARGANDO GALERÍA
+  ========================================================== -->
+  <section id="loading-screen" class="hidden flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+    <div class="w-8 h-8 border-2 border-[#161614]/20 border-t-[#161614] rounded-full animate-spin mb-6"></div>
+    <p class="serif text-3xl italic mb-2">Preparando tu colección...</p>
+    <p class="mono text-[10px] tracking-[0.28em] uppercase text-[#6E6A61]">Conectando archivo en alta resolución</p>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 3: GALERÍA EDITORIAL DEL CLIENTE
+  ========================================================== -->
+  <section id="gallery-view" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-6 md:px-12 py-14 md:py-20 fade-in">
+    <!-- Encabezado de la Colección -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 mb-12 border-b border-[#161614]/15">
+      <div>
+        <p id="gallery-subtitle" class="mono text-[10px] tracking-[0.32em] uppercase text-[#6E6A61] mb-3"></p>
+        <h2 id="gallery-title" class="serif text-5xl md:text-7xl leading-[0.95]"></h2>
+        <p id="gallery-count" class="mono text-[10px] tracking-[0.25em] uppercase text-[#6E6A61] mt-4"></p>
+      </div>
+
+      <!-- Botón Principal de Descarga en Google Drive -->
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          id="drive-download-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 bg-[#161614] text-[#F5F2EB] px-8 py-4 mono text-[10px] tracking-[0.28em] uppercase hover:opacity-88 transition shadow-lg"
+        >
+          <span>Descargar en Alta Resolución</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cuadrícula de Fotografías -->
+    <div id="photos-grid" class="masonry-grid"></div>
+
+    <!-- Pie de Galería -->
+    <div class="mt-20 pt-10 border-t border-[#161614]/15 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <p class="text-xs font-light text-[#6E6A61]">
+        ¿Necesitas ayuda con tus descargas? Escríbeme a <a href="mailto:paolocifuentesphoto@gmail.com" class="underline text-[#161614]">paolocifuentesphoto@gmail.com</a>
+      </p>
+      <a id="drive-download-bottom" href="#" target="_blank" rel="noopener noreferrer" class="mono text-[10px] tracking-[0.25em] uppercase border border-[#161614]/30 px-6 py-3 hover:bg-[#161614] hover:text-[#F5F2EB] transition">
+        Abrir carpeta en Google Drive →
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIGHTBOX (VISOR AMPLIADO + DESCARGA INDIVIDUAL)
+  ========================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden bg-[#0A0A09]/96 text-[#F2EFE9] flex-col justify-between p-4 md:p-8 backdrop-blur-sm">
+    <!-- Barra superior Lightbox -->
+    <div class="flex items-center justify-between">
+      <span id="lb-counter" class="mono text-[10px] tracking-[0.28em] uppercase text-zinc-400"></span>
+      <div class="flex items-center gap-3">
+        <a id="lb-download" href="#" target="_blank" rel="noopener noreferrer" class="mono text-[10px] tracking-[0.22em] uppercase border border-white/30 px-4 py-2 hover:bg-white hover:text-black transition">
+          Descargar foto ↓
+        </a>
+        <button onclick="closeLightbox()" class="mono text-[10px] tracking-[0.25em] uppercase border border-white/30 px-4 py-2 hover:bg-white hover:text-black transition">
+          Cerrar [ESC]
+        </button>
+      </div>
+    </div>
+
+    <!-- Imagen Central + Flechas -->
+    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+      <button onclick="navigateLightbox(-1)" class="absolute left-0 md:left-4 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-white hover:text-black transition text-xl">
+        ←
+      </button>
+
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] max-w-[88vw] object-contain transition-opacity duration-300" />
+
+      <button onclick="navigateLightbox(1)" class="absolute right-0 md:right-4 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-white hover:text-black transition text-xl">
+        →
+      </button>
+    </div>
+
+    <div class="text-center">
+      <p id="lb-name" class="mono text-[10px] tracking-[0.22em] uppercase text-zinc-400"></p>
+    </div>
+  </div>
+
+  <footer class="px-6 md:px-12 py-6 border-t border-[#161614]/10 text-center mono text-[10px] tracking-[0.25em] uppercase text-[#6E6A61]">
+    © 2026 Paolo Cifuentes Studio · Shaping Timeless Visions
+  </footer>
+
+  <script>
+    // URL de tu puente oficial en Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkDnfzXTyNgLGBzgSZxWir0FurfjYhswuIQsjQFKKWvgrp2kfxKbHKdDf5B7UQyU3C/exec";
+
+    const pinGate = document.getElementById('pin-gate');
+    const loadingScreen = document.getElementById('loading-screen');
+    const galleryView = document.getElementById('gallery-view');
+    const pinForm = document.getElementById('pin-form');
+    const pinInput = document.getElementById('pin-input');
+    const pinError = document.getElementById('pin-error');
+    const btnLogout = document.getElementById('btn-logout');
+
+    const galleryTitle = document.getElementById('gallery-title');
+    const gallerySubtitle = document.getElementById('gallery-subtitle');
+    const galleryCount = document.getElementById('gallery-count');
+    const driveBtn = document.getElementById('drive-download-btn');
+    const driveBtnBottom = document.getElementById('drive-download-bottom');
+    const photosGrid = document.getElementById('photos-grid');
+
+    let currentPhotos = [];
+    let currentIndex = 0;
+
+    async function loadGallery(pin) {
+      const cleanPin = String(pin).trim().toUpperCase();
+      if (!cleanPin) return;
+
+      pinError.classList.add('hidden');
+      pinGate.classList.add('hidden');
+      galleryView.classList.add('hidden');
+      loadingScreen.classList.remove('hidden');
+      loadingScreen.classList.add('flex');
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(cleanPin)}`);
+        const data = await res.json();
+
+        if (!data.ok) {
+          throw new Error(data.error || "Código incorrecto.");
+        }
+
+        // Actualizar URL sin recargar para que puedan compartirla
+        const newUrl = `${window.location.pathname}?pin=${encodeURIComponent(cleanPin)}`;
+        window.history.replaceState(null, '', newUrl);
+
+        renderGallery(data);
+      } catch (err) {
+        loadingScreen.classList.add('hidden');
+        loadingScreen.classList.remove('flex');
+        pinGate.classList.remove('hidden');
+        pinError.textContent = err.message || "No se pudo abrir la galería. Verifica tu código.";
+        pinError.classList.remove('hidden');
+      }
+    }
+
+    function renderGallery(data) {
+      currentPhotos = data.fotos || [];
+      galleryTitle.textContent = data.titulo;
+      gallerySubtitle.textContent = data.subtitulo;
+      galleryCount.textContent = `${data.total} Fotografías en Alta Resolución`;
+      driveBtn.href = data.driveUrl;
+      driveBtnBottom.href = data.driveUrl;
+
+      photosGrid.innerHTML = '';
+      currentPhotos.forEach((foto, idx) => {
+        const card = document.createElement('div');
+        card.className = 'masonry-item group relative overflow-hidden bg-[#EBE6DC] cursor-zoom-in';
+        card.onclick = () => openLightbox(idx);
+        card.innerHTML = `
+          <img
+            src="${foto.thumb}"
+            alt="${foto.name}"
+            loading="lazy"
+            class="w-full h-auto block group-hover:scale-[1.03] transition duration-700"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-500 flex items-end justify-end p-4 opacity-0 group-hover:opacity-100">
+            <span class="bg-[#F5F2EB] text-[#161614] mono text-[9px] tracking-[0.22em] uppercase px-3 py-1.5">Ampliar</span>
+          </div>
+        `;
+        photosGrid.appendChild(card);
+      });
+
+      loadingScreen.classList.add('hidden');
+      loadingScreen.classList.remove('flex');
+      galleryView.classList.remove('hidden');
+      btnLogout.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetGate() {
+      galleryView.classList.add('hidden');
+      btnLogout.classList.add('hidden');
+      pinGate.classList.remove('hidden');
+      pinInput.value = '';
+      pinInput.focus();
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCounter = document.getElementById('lb-counter');
+    const lbName = document.getElementById('lb-name');
+    const lbDownload = document.getElementById('lb-download');
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(step) {
+      currentIndex = (currentIndex + step + currentPhotos.length) % currentPhotos.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const foto = currentPhotos[currentIndex];
+      if (!foto) return;
+      lbImg.style.opacity = '0.3';
+      lbImg.src = foto.full;
+      lbImg.onload = () => { lbImg.style.opacity = '1'; };
+      lbCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(currentPhotos.length).padStart(2, '0')}`;
+      lbName.textContent = foto.name;
+      lbDownload.href = foto.download;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    });
+
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadGallery(pinInput.value);
+    });
+
+    // Acceso directo automático si el link trae ?pin=XXXX
+    const params = new URLSearchParams(window.location.search);
+    const urlPin = params.get('pin');
+    if (urlPin) {
+      loadGallery(urlPin);
+    }
+  </script>
+</body>
+</html>

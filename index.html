@@ -58,6 +58,15 @@
       transition: background-color 0.85s cubic-bezier(0.16, 1, 0.3, 1), color 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* Protección contra descarga / arrastre / pulsación larga en imágenes */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     .serif { font-family: 'Instrument Serif', serif; letter-spacing: -0.02em; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .theme-border { border-color: var(--border); transition: border-color 0.85s ease; }
@@ -99,8 +108,8 @@
     /* Revelado editorial de imágenes */
     .img-frame { overflow: hidden; position: relative; }
     .img-frame img {
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
-      will-change: transform;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+      will-change: transform, opacity;
     }
     .group:hover .img-frame img { transform: scale(1.045); }
 
@@ -178,13 +187,13 @@
   </header>
 
   <!-- =========================================================
-       SECCIÓN 1: HERO PERSONAL (EL OJO DEL AUTOR + RETRATO)
+       SECCIÓN 1: HERO PERSONAL (Images Wall WebPage/Fondo-web-3.jpg)
   ========================================================== -->
   <section id="inicio" class="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#0A0A09] text-[#F2EFE9]">
     <div class="absolute inset-0">
       <img
         id="hero-img"
-        src="VIAJES/viaje-1.jpg"
+        src="Images%20Wall%20WebPage/Fondo-web-3.jpg"
         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85';"
         alt="Paolo Cifuentes — Mirada de Viaje"
         class="w-full h-full object-cover opacity-70 scale-105"
@@ -200,8 +209,8 @@
 
       <div class="max-w-5xl">
         <!-- Retrato Circular del Autor -->
-        <div class="flex items-center gap-4 mb-6 hero-reveal">
-          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border border-white/30 bg-zinc-900 shadow-2xl shrink-0">
+        <div class="flex items-center gap-5 mb-7 hero-reveal">
+          <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border border-white/35 bg-zinc-900 shadow-2xl shrink-0">
             <img
               src="perfil.jpg.JPG"
               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85';"
@@ -210,10 +219,10 @@
             />
           </div>
           <div>
-            <p class="mono text-[10px] md:text-[11px] tracking-[0.32em] uppercase text-[#C9B99B]">
+            <p class="mono text-[11px] md:text-xs tracking-[0.32em] uppercase text-[#C9B99B]">
               Paolo Cifuentes Studio
             </p>
-            <p class="mono text-[9px] tracking-[0.22em] uppercase text-zinc-300/80 mt-1">
+            <p class="mono text-[10px] tracking-[0.22em] uppercase text-zinc-300/80 mt-1.5">
               Archivo &amp; Dirección · Guatemala
             </p>
           </div>
@@ -238,7 +247,7 @@
   </section>
 
   <!-- =========================================================
-       SECCIÓN 2: MANIFIESTO VISUAL (QUIÉN ERES + VIAJES)
+       SECCIÓN 2: MANIFIESTO VISUAL (CARRUSEL DINÁMICO DUAL)
   ========================================================== -->
   <section id="manifiesto" class="max-w-[1440px] mx-auto px-6 md:px-12 py-28 md:py-40">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -269,16 +278,16 @@
         </div>
       </div>
 
-      <!-- Díptico Editorial de Viajes -->
+      <!-- Díptico Dinámico de Viajes (Siempre 2 fotos distintas) -->
       <div class="lg:col-span-7 grid grid-cols-12 gap-5 md:gap-8 items-end">
         <div class="col-span-7 reveal-up">
           <div class="img-frame aspect-[4/5] theme-surface">
             <img
-              src="VIAJES/viaje-2.jpg"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85';"
+              id="diptych-left"
+              src="Images%20Wall%20WebPage/Fondo-web-1.jpg"
               alt="Diario de viaje — Paolo Cifuentes"
               loading="lazy"
-              class="w-full h-full object-cover parallax-img"
+              class="w-full h-full object-cover"
             />
           </div>
           <p class="mono text-[9px] tracking-[0.25em] uppercase theme-muted mt-3">Diario Personal · 01</p>
@@ -287,11 +296,11 @@
         <div class="col-span-5 reveal-up" style="transition-delay: 120ms;">
           <div class="img-frame aspect-[3/4] theme-surface mb-8">
             <img
-              src="VIAJES/viaje-3.jpg"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85';"
+              id="diptych-right"
+              src="Images%20Wall%20WebPage/Fondo-web-2.jpg"
               alt="Luz natural y paisaje — Paolo Cifuentes"
               loading="lazy"
-              class="w-full h-full object-cover parallax-img"
+              class="w-full h-full object-cover"
             />
           </div>
           <p class="mono text-[9px] tracking-[0.25em] uppercase theme-muted">Diario Personal · 02</p>
@@ -689,9 +698,62 @@
   </div>
 
   <!-- =========================================================
-       SCRIPTS: LENIS + GSAP + SISTEMA DUAL + HISTORIAS + FORM
+       SCRIPTS: PROTECCIÓN + CARRUSEL DUAL + LENIS + GSAP + FORM
   ========================================================== -->
   <script>
+    // ---------------------------------------------------------
+    // 0. PROTECCIÓN CONTRA DESCARGA DIRECTA DE IMÁGENES
+    // ---------------------------------------------------------
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.tagName === 'IMG' || e.target.closest('.img-frame')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 0.5. CARRUSEL DINÁMICO DUAL (SIEMPRE 2 FOTOS DIFERENTES)
+    // ---------------------------------------------------------
+    const DIPTYCH_POOL = [
+      'Images%20Wall%20WebPage/Fondo-web-1.jpg',
+      'Images%20Wall%20WebPage/Fondo-web-2.jpg',
+      'Images%20Wall%20WebPage/Fondo-web-4.jpg',
+      'Images%20Wall%20WebPage/Fondo-web-5.jpg',
+      'Images%20Wall%20WebPage/Fondo-web-7.jpg'
+    ];
+    const diptychLeft = document.getElementById('diptych-left');
+    const diptychRight = document.getElementById('diptych-right');
+    let leftIdx = 0;
+    let rightIdx = 1;
+    let turnLeft = true;
+
+    function swapDiptychImage() {
+      const targetEl = turnLeft ? diptychLeft : diptychRight;
+      const available = DIPTYCH_POOL
+        .map((_, idx) => idx)
+        .filter(idx => idx !== leftIdx && idx !== rightIdx);
+
+      const nextIdx = available[Math.floor(Math.random() * available.length)];
+
+      targetEl.style.opacity = '0';
+      setTimeout(() => {
+        targetEl.src = DIPTYCH_POOL[nextIdx];
+        if (turnLeft) leftIdx = nextIdx;
+        else rightIdx = nextIdx;
+
+        targetEl.onload = () => { targetEl.style.opacity = '1'; };
+        if (targetEl.complete) targetEl.style.opacity = '1';
+      }, 450);
+
+      turnLeft = !turnLeft;
+    }
+
+    setInterval(swapDiptychImage, 3800);
+
     // ---------------------------------------------------------
     // 1. BASE DE DATOS DE PROYECTOS (TUS FOTOS REALES)
     // ---------------------------------------------------------
@@ -892,7 +954,7 @@
       while (i < story.images.length) {
         if (i === 0 || i % 3 === 0 || i === story.images.length - 1) {
           const wrap = document.createElement('div');
-          wrap.className = 'w-full overflow-hidden cursor-zoom-in';
+          wrap.className = 'w-full overflow-hidden cursor-zoom-in img-frame';
           wrap.innerHTML = `<img src="${story.images[i]}" alt="${story.title}" loading="lazy" onclick="openZoom('${story.images[i]}')" class="w-full max-h-[82vh] object-cover hover:scale-[1.015] transition duration-700" />`;
           storyGallery.appendChild(wrap);
           i++;
@@ -902,10 +964,10 @@
           const imgA = story.images[i];
           const imgB = story.images[i + 1];
           row.innerHTML = `
-            <div class="overflow-hidden cursor-zoom-in">
+            <div class="overflow-hidden cursor-zoom-in img-frame">
               <img src="${imgA}" alt="${story.title}" loading="lazy" onclick="openZoom('${imgA}')" class="w-full h-full max-h-[75vh] object-cover hover:scale-[1.02] transition duration-700" />
             </div>
-            <div class="overflow-hidden cursor-zoom-in">
+            <div class="overflow-hidden cursor-zoom-in img-frame">
               <img src="${imgB}" alt="${story.title}" loading="lazy" onclick="openZoom('${imgB}')" class="w-full h-full max-h-[75vh] object-cover hover:scale-[1.02] transition duration-700" />
             </div>
           `;

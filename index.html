@@ -179,8 +179,6 @@
 
   <!-- =========================================================
        SECCIÓN 1: HERO PERSONAL (EL OJO DEL AUTOR + RETRATO)
-       - Retrato circular: sube tu foto como perfil.jpg en la raíz
-       - Fondo viaje: VIAJES/viaje-1.jpg
   ========================================================== -->
   <section id="inicio" class="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#0A0A09] text-[#F2EFE9]">
     <div class="absolute inset-0">
@@ -201,11 +199,11 @@
       </div>
 
       <div class="max-w-5xl">
-        <!-- Retrato Circular del Autor integrado con la animación -->
+        <!-- Retrato Circular del Autor -->
         <div class="flex items-center gap-4 mb-6 hero-reveal">
           <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border border-white/30 bg-zinc-900 shadow-2xl shrink-0">
             <img
-              src="perfil.jpg"
+              src="perfil.jpg.JPG"
               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85';"
               alt="Paolo Cifuentes — Retrato"
               class="w-full h-full object-cover"
@@ -339,7 +337,7 @@
             </div>
             <div>
               <h3 class="serif text-4xl md:text-6xl font-normal mb-2">Historias <span class="italic">&amp; Eventos</span></h3>
-              <p class="mono text-[10px] tracking-[0.22em] uppercase text-zinc-300">Bodas Destino · Propuestas · XV Años</p>
+              <p class="mono text-[10px] tracking-[0.22em] uppercase text-zinc-300">Bodas · Propuestas · XV Años · Graduaciones</p>
             </div>
           </div>
         </button>
@@ -466,6 +464,20 @@
           </div>
         </article>
 
+        <!-- Historia 5: Graduación Alejandra G. -->
+        <article onclick="openStory('alejandra-grad')" data-cursor="VER HISTORIA" class="md:col-span-8 md:col-start-3 group cursor-pointer">
+          <div class="img-frame aspect-[16/10] theme-surface">
+            <img src="Graduaci%C3%B3n%20Alejandra/GRAD-ALEJA-2026-1.jpg" alt="Graduación Alejandra G. en Universidad Galileo" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex flex-wrap justify-between items-baseline gap-4 mt-5 pt-4 border-t theme-border">
+            <div>
+              <h3 class="serif text-3xl md:text-4xl">Alejandra G.</h3>
+              <p class="mono text-[10px] tracking-[0.22em] uppercase theme-muted mt-1">Universidad Galileo · Graduación</p>
+            </div>
+            <span class="mono text-[10px] tracking-[0.25em] uppercase theme-muted">04 Fotografías →</span>
+          </div>
+        </article>
+
       </div>
 
       <!-- Índice Interactivo de Historias con Hover Preview -->
@@ -487,6 +499,10 @@
           <button onclick="openStory('alan-natalia')" data-preview="AlanAndNatalia/AlanAndNatalia1.jpg" class="index-row w-full py-6 flex items-center justify-between text-left group">
             <span class="serif text-3xl md:text-5xl group-hover:translate-x-3 transition duration-500">Alan &amp; Natalia</span>
             <span class="mono text-[10px] tracking-[0.25em] uppercase theme-muted">Boda · Guatemala</span>
+          </button>
+          <button onclick="openStory('alejandra-grad')" data-preview="Graduaci%C3%B3n%20Alejandra/GRAD-ALEJA-2026-1.jpg" class="index-row w-full py-6 flex items-center justify-between text-left group">
+            <span class="serif text-3xl md:text-5xl group-hover:translate-x-3 transition duration-500">Alejandra G.</span>
+            <span class="mono text-[10px] tracking-[0.25em] uppercase theme-muted">Graduación · Universidad Galileo</span>
           </button>
         </div>
       </div>
@@ -709,8 +725,16 @@
         meta: 'Boda · Guatemala · 07 Fotografías',
         desc: 'Emoción cruda, miradas cómplices y atmósfera atemporal en una historia diseñada para perdurar.',
         theme: 'editorial',
-        next: 'luis-xime',
+        next: 'alejandra-grad',
         images: Array.from({ length: 7 }, (_, i) => `AlanAndNatalia/AlanAndNatalia${i + 1}.jpg`)
+      },
+      'alejandra-grad': {
+        title: 'Alejandra G. — Graduación',
+        meta: 'Graduación · Universidad Galileo · 04 Fotografías',
+        desc: 'Retratos editoriales celebrando el cierre de una etapa académica en Universidad Galileo, con luz natural y un enfoque atemporal.',
+        theme: 'editorial',
+        next: 'luis-xime',
+        images: Array.from({ length: 4 }, (_, i) => `Graduaci%C3%B3n%20Alejandra/GRAD-ALEJA-2026-${i + 1}.jpg`)
       },
       'voltio': {
         title: 'VOLTIO — 8vo Aniversario',
